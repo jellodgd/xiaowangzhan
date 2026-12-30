@@ -1,6 +1,10 @@
 # 翻墙第一站
 
-面向中文用户的海外网站导航。直接打开 `index.html` 即可预览，无需安装依赖或构建。发布时保留 `assets/` 目录结构和根目录的脚本、样式与站点配置。
+面向中文用户的海外网站导航。直接打开 `public/index.html` 即可预览，无需安装依赖或构建。下文的网站文件路径均相对于 `public/`。
+
+## Cloudflare Workers 部署
+
+推送到 GitHub 的 `main` 分支后，Workers Builds 在仓库根目录执行 `npx wrangler deploy`，构建命令留空。根目录的 `wrangler.jsonc` 指定 Worker 名称为 `wild-hall-9005`，仅发布 `public/` 内的静态文件。该目录对应网站根路径，例如 `public/sw.js` 发布后位于 `/sw.js`。
 
 ## 维护目录
 
@@ -25,4 +29,4 @@
 
 ## 素材
 
-首屏插画为本项目生成，发布文件为 `assets/orbit.webp`。界面图标来自 [Lucide](https://lucide.dev/)，见 [许可文件](assets/LICENSE-lucide.txt)。品牌图标主要来自 [SVG Logos](https://github.com/gilbarbara/logos) 与 [Simple Icons](https://simpleicons.org/)，经 Iconify 图标集导出。品牌名称及商标归各权利人所有。
+首屏插画为本项目生成，发布文件为 `assets/orbit.webp`。界面图标来自 [Lucide](https://lucide.dev/)，见 [许可文件](public/assets/LICENSE-lucide.txt)。品牌图标主要来自 [SVG Logos](https://github.com/gilbarbara/logos) 与 [Simple Icons](https://simpleicons.org/)，经 Iconify 图标集导出。品牌名称及商标归各权利人所有。
